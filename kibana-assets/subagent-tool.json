@@ -1,0 +1,9 @@
+{
+    "id": "evaluation-agents",
+    "type": "workflow",
+    "description": "This tool is used for executing evaluation Agent workflows. \nThere following Evaluation Agents are available to you call.\n| Agent ID | Description |\n |----------|-------------|\n| eval-agent|This agent acts as a strict compliance auditor, verifying that the AI's response is derived solely from the provided source text and flagging any hallucinations, contradictions, or unsupported claims.|\nYou must use this tool in the final stage of your flow.",
+    "tags": [],
+    "configuration": {
+        "workflow_id": "workflow-bcc749ee-d59e-4c2d-ac1b-5c7fb85e7056"
+        }
+}

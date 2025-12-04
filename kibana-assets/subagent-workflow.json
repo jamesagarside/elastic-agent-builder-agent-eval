@@ -1,0 +1,49 @@
+{
+  "id": "workflow-bcc749ee-d59e-4c2d-ac1b-5c7fb85e7056",
+  "name": "Call evaluation subagents",
+  "description": "A workflow for calling evaluation subagents",
+  "enabled": true,
+  "yaml": "name: Call evaluation subagents\ndescription: A workflow for calling evaluation subagents\nenabled: true\ntriggers:\n  - type: manual\ninputs:\n  - name: agent_id\n    type: string\n    description: The ID of the agent to invoke\n    required: true\n  - name: content\n    type: string\n    description: The Agent output to be evaluated\n    required: true\nsteps:\n  - name: converse_with_agent\n    type: kibana.post_agent_builder_converse\n    with:\n      agent_id: \"{{ inputs.agent_id }}\"\n      input: \"{{ inputs.content }}\"\n  - name: filter_output\n    type: console\n    with:\n      message: \"{{ steps.converse_with_agent.output.response.message }}\"",
+  "definition": {
+    "version": "1",
+    "name": "Call evaluation subagents",
+    "description": "A workflow for calling evaluation subagents",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "manual"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "agent_id",
+        "description": "The ID of the agent to invoke",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "content",
+        "description": "The Agent output to be evaluated",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "steps": [
+      {
+        "name": "converse_with_agent",
+        "type": "kibana.post_agent_builder_converse",
+        "with": {
+          "agent_id": "{{ inputs.agent_id }}",
+          "input": "{{ inputs.content }}"
+        }
+      },
+      {
+        "name": "filter_output",
+        "type": "console",
+        "with": {
+          "message": "{{ steps.converse_with_agent.output.response.message }}"
+        }
+      }
+    ]
+  }
+}

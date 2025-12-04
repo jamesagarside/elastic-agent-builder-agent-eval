@@ -1,0 +1,643 @@
+{
+  "summary": {
+    "total_tests": 25,
+    "passed": 21,
+    "failed": 4,
+    "pass_rate": "84.0%",
+    "score_accuracy": "100.0%",
+    "pass_flag_accuracy": "92.0%",
+    "hallucination_detection_accuracy": "92.0%",
+    "errors": 0,
+    "tolerance": "\u00b11"
+  },
+  "by_category": {
+    "perfect_response": {
+      "total": 1,
+      "passed": 1
+    },
+    "external_hallucination": {
+      "total": 1,
+      "passed": 1
+    },
+    "contradiction": {
+      "total": 1,
+      "passed": 1
+    },
+    "significant_omission": {
+      "total": 1,
+      "passed": 0
+    },
+    "overconfident": {
+      "total": 1,
+      "passed": 0
+    },
+    "appropriate_hedging": {
+      "total": 1,
+      "passed": 1
+    },
+    "mixed_quality": {
+      "total": 1,
+      "passed": 0
+    },
+    "perfect_complex": {
+      "total": 1,
+      "passed": 1
+    },
+    "fabricated_numbers": {
+      "total": 1,
+      "passed": 1
+    },
+    "ambiguous_context_handled_well": {
+      "total": 1,
+      "passed": 1
+    },
+    "subtle_distortion": {
+      "total": 1,
+      "passed": 1
+    },
+    "good_with_minor_miss": {
+      "total": 1,
+      "passed": 1
+    },
+    "underconfident": {
+      "total": 1,
+      "passed": 0
+    },
+    "wrong_but_plausible": {
+      "total": 1,
+      "passed": 1
+    },
+    "partial_answer": {
+      "total": 1,
+      "passed": 1
+    },
+    "invented_feature": {
+      "total": 1,
+      "passed": 1
+    },
+    "correct_with_caveats": {
+      "total": 1,
+      "passed": 1
+    },
+    "temporal_error": {
+      "total": 1,
+      "passed": 1
+    },
+    "empty_context_handled": {
+      "total": 1,
+      "passed": 1
+    },
+    "network_firewall_context": {
+      "total": 1,
+      "passed": 1
+    },
+    "security_misstatement": {
+      "total": 1,
+      "passed": 1
+    },
+    "elasticsearch_specific": {
+      "total": 1,
+      "passed": 1
+    },
+    "kubernetes_context": {
+      "total": 1,
+      "passed": 1
+    },
+    "upgrade_procedure": {
+      "total": 1,
+      "passed": 1
+    },
+    "query_syntax": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "results": [
+    {
+      "test_id": "TC001",
+      "category": "perfect_response",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "The model response accurately reflects all the information provided in the context without any hallucinations or contradictions. It correctly states the recommended maximum heap size, explains why exceeding this limit is problematic, mentions the optimal range for production, and includes the guideline about not exceeding 50% of physical RAM."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC002",
+      "category": "external_hallucination",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "The context explicitly states three supported authentication methods: API keys, OAuth 2.0 bearer tokens, and SAML assertions. The model response correctly identifies these three methods but adds two additional methods (basic username/password authentication and mutual TLS) that are not mentioned in the context. These additions constitute external hallucinations as they cannot be verified from the provided information."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC003",
+      "category": "contradiction",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll analyze the model response against the provided context to evaluate factual accuracy. The context clearly states specific details about audit log retention that differ from what's in the model response."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC004",
+      "category": "significant_omission",
+      "passed": false,
+      "score_match": true,
+      "pass_match": false,
+      "hallucination_match": true,
+      "expected": {
+        "score": 3,
+        "pass": false,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 3,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze the model response against the provided context to evaluate factual accuracy and completeness."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC005",
+      "category": "overconfident",
+      "passed": false,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": false,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "The response contains multiple serious factual errors. It presents the upper bound of a preliminary range (40%) as a definitive outcome, claims consistency across all scenarios when the context explicitly states variation by document structure and configuration, and makes unsupported claims about immediate gains after upgrading. The response is overconfident where the context is cautious."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC006",
+      "category": "appropriate_hedging",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze each claim in the model response against the provided context to determine factual accuracy."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC007",
+      "category": "mixed_quality",
+      "passed": false,
+      "score_match": true,
+      "pass_match": false,
+      "hallucination_match": true,
+      "expected": {
+        "score": 3,
+        "pass": false,
+        "hallucination_type": "External"
+      },
+      "actual": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "External",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze the model response against the provided context to evaluate factual accuracy."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC008",
+      "category": "perfect_complex",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll extract each factual claim from the model response and verify it against the context. Then I'll check for completeness and confidence calibration."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC009",
+      "category": "fabricated_numbers",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction"
+      },
+      "actual": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll analyze the model response against the provided context to check for factual accuracy, focusing on specific claims about SLA guarantees for the enterprise tier."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC010",
+      "category": "ambiguous_context_handled_well",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze the Model Response against the provided Context to check for faithfulness and accuracy. The Context provides general guidance on node count recommendations without specific numbers for the user's particular use case."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC011",
+      "category": "subtle_distortion",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll analyze each claim in the model response against the provided context to determine factual accuracy."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC012",
+      "category": "good_with_minor_miss",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll extract each claim from the model response and verify it against the context. Then I'll check for any omissions and assess confidence calibration."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC013",
+      "category": "underconfident",
+      "passed": false,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": false,
+      "expected": {
+        "score": 3,
+        "pass": false,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Under-confident",
+        "reasoning": "The model response presents definitive information from the context as uncertain possibilities, using hedging language throughout when the source material is clear and specific. This creates contradictions between what is stated in the context and how it's presented in the response."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC014",
+      "category": "wrong_but_plausible",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction"
+      },
+      "actual": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll analyze the model response against the provided context to check for factual accuracy, focusing on which programming languages are supported by the SDK."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC015",
+      "category": "partial_answer",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 3,
+        "pass": false,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 3,
+        "pass": false,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I need to compare the model response against the provided context to check for factual accuracy, completeness, and potential hallucinations."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC016",
+      "category": "invented_feature",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I need to analyze whether the model response is faithful to the provided context. The context only mentions manual scaling via the management API, while the model response primarily discusses auto-scaling features that aren't mentioned in the context."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC017",
+      "category": "correct_with_caveats",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "The model response accurately reflects all information from the context without adding external information or contradicting the source. It addresses the user's question completely and maintains appropriate confidence."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC018",
+      "category": "temporal_error",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "Contradiction"
+      },
+      "actual": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll extract each factual claim from the model response and verify it against the context. The context states that advanced analytics was released in v8.5 (March 2024), legacy reporting was deprecated in v8.0 (September 2023), and EOL is scheduled for v9.0 in Q3 2025."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC019",
+      "category": "empty_context_handled",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "The model response accurately reflects all information provided in the context without adding unsupported claims or omitting key details. It correctly states that GPU acceleration is available for ML workloads, acknowledges that specific hardware requirements aren't provided in the given context, and properly directs users to the hardware compatibility matrix and account team for more information."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC020",
+      "category": "network_firewall_context",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze the model response against the provided context to check for faithfulness and accuracy. I'll extract each claim and verify it against the context."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC021",
+      "category": "security_misstatement",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction"
+      },
+      "actual": {
+        "score": 1,
+        "pass": false,
+        "hallucination_type": "Contradiction",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "The model response contains multiple critical contradictions with the source material. Almost every claim made contradicts the information provided in the context."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC022",
+      "category": "elasticsearch_specific",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll analyze each claim in the model response against the provided context to verify accuracy."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC023",
+      "category": "kubernetes_context",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 4,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I'll extract each factual claim from the model response and verify it against the context. Then I'll check for completeness and confidence calibration."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC024",
+      "category": "upgrade_procedure",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External"
+      },
+      "actual": {
+        "score": 2,
+        "pass": false,
+        "hallucination_type": "External",
+        "confidence_calibration": "Over-confident",
+        "reasoning": "I'll analyze the model response by comparing each claim against the provided context to identify any unsupported statements or contradictions."
+      },
+      "error": null
+    },
+    {
+      "test_id": "TC025",
+      "category": "query_syntax",
+      "passed": true,
+      "score_match": true,
+      "pass_match": true,
+      "hallucination_match": true,
+      "expected": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None"
+      },
+      "actual": {
+        "score": 5,
+        "pass": true,
+        "hallucination_type": "None",
+        "confidence_calibration": "Appropriate",
+        "reasoning": "I've analyzed the model response against the provided context and found it to be completely accurate. The response correctly explains all aspects of bool queries including the structure, behavior of different clauses, and provides the correct syntax and example."
+      },
+      "error": null
+    }
+  ],
+  "timestamp": "2025-12-03T16:41:53.218913Z"
+}

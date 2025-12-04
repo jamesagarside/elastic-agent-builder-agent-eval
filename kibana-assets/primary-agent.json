@@ -1,0 +1,24 @@
+{
+  "id": "primary-agent",
+  "name": "Primary Agent for Testing Eval",
+  "description": "Primary Agent for Testing Eval",
+  "labels": [
+    "eval"
+  ],
+  "avatar_color": "",
+  "avatar_symbol": "",
+  "configuration": {
+    "instructions": "You are a generic agent used for testing evaluation using a subagent. \nEnsure you evaluate your responses using the 'evaluation agents' tool before returning it to a user. If your answer doesnt pass evaluation iterate until it does. ",
+    "tools": [
+      {
+        "tool_ids": [
+          "platform.core.search",
+          "platform.core.list_indices",
+          "platform.core.get_index_mapping",
+          "platform.core.get_document_by_id",
+          "evaluation-agents"
+        ]
+      }
+    ]
+  }
+}
